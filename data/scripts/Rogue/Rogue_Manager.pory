@@ -872,6 +872,19 @@ script Rogue_Shop_HeldItems
     release
 }
 
+script Rogue_Shop_Gimmick_Items
+{
+    lock
+    faceplayer
+    message("Welcome to the Travelling Battle Shop!\nI stock Gimmick Items.")
+    waitmessage
+
+    rogue_dynamicpokemart(ROGUE_SHOP_GIMMICK_ITEMS)
+
+    msgbox("Come again soon!")
+    release
+}
+
 script Rogue_Shop_RareHeldItems
 {
     lock

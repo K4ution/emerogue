@@ -79,6 +79,32 @@ script Rogue_Area_TownSquare_OnMapLoad
 
 }
 
+script Rogue_Area_TownSquare_ShowSetRecommendation
+{
+    lock
+    faceplayer
+    
+    msgbox(format("Oh hey, you look like a Trainer.\pHere, let me give you my advice on how I would setup your Pokémon, if they were mine."))
+
+    setvar(VAR_0x8004, 0)
+
+    while(var(VAR_0x8004) != PARTY_SIZE)
+    {
+        specialvar(VAR_RESULT, ScriptGetPartyMonSpecies)
+        showmonpic(VAR_RESULT, 2, 2)
+        playmoncry(VAR_RESULT, CRY_MODE_NORMAL)
+
+        callnative(ScriptMenu_DisplayRecommendedMonSet)
+        messageinstant("{DPAD_LEFTRIGHT} Cycle Party Pokémon\n{A_BUTTON} {B_BUTTON} Exit")
+        waitstate
+        hidemonpic
+    }
+
+    msgbox(format("If you need any more help, don't hesitate to ask!"))
+
+    release
+}
+
 script Rogue_Area_TownSquare_TalkTownStatue
 {
     lock

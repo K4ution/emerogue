@@ -62,6 +62,7 @@
 #define ROGUE_SHOP_CHARMS               12
 #define ROGUE_SHOP_HUB_UPGRADES         13
 #define ROGUE_SHOP_COURIER              14
+#define ROGUE_SHOP_GIMMICK_ITEMS        15
 
 #define ITEM_LINK_CABLE                 (ITEM_ROGUE_ITEM_FIRST + 0)
 #define ITEM_QUEST_LOG                  (ITEM_ROGUE_ITEM_FIRST + 1)

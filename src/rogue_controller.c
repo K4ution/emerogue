@@ -8703,6 +8703,41 @@ void Rogue_OpenMartQuery(u16 itemCategory, u16* minSalePrice)
         RogueMiscQuery_EditRange(QUERY_FUNC_INCLUDE, FIRST_ITEM_CHARM, LAST_ITEM_CHARM);
         applyPriceRange = FALSE;
         break;
+
+    case ROGUE_SHOP_GIMMICK_ITEMS:
+#ifdef ROGUE_EXPANSION
+        RogueItemQuery_Reset(QUERY_FUNC_EXCLUDE);
+        
+        // Add items corresponding to the gimmick the player currently has
+        if(CheckBagHasItem(ITEM_MEGA_RING, 1))
+        {
+            // Mega Stones (303-349)
+            RogueMiscQuery_EditRange(QUERY_FUNC_INCLUDE, ITEM_VENUSAURITE, ITEM_DIANCITE);
+        }
+        else if(CheckBagHasItem(ITEM_Z_POWER_RING, 1))
+        {
+            // Z-Crystals (368-402)
+            RogueMiscQuery_EditRange(QUERY_FUNC_INCLUDE, ITEM_NORMALIUM_Z, ITEM_ULTRANECROZIUM_Z);
+        }
+        else if(CheckBagHasItem(ITEM_DYNAMAX_BAND, 1))
+        {
+            // Dynamax-related items: Max Mushrooms and Dynamax Candy
+            RogueMiscQuery_EditElement(QUERY_FUNC_INCLUDE, ITEM_MAX_MUSHROOMS);
+            RogueMiscQuery_EditElement(QUERY_FUNC_INCLUDE, ITEM_DYNAMAX_CANDY);
+        }
+        else if(CheckBagHasItem(ITEM_TERA_ORB, 1))
+        {
+            // Tera Shards (785-802 and 826)
+            RogueMiscQuery_EditRange(QUERY_FUNC_INCLUDE, ITEM_BUG_TERA_SHARD, ITEM_WATER_TERA_SHARD);
+            RogueMiscQuery_EditElement(QUERY_FUNC_INCLUDE, ITEM_STELLAR_TERA_SHARD);
+        }
+        
+        applyPriceRange = FALSE;
+        applyRandomChance = FALSE;
+#else
+        AGB_ASSERT(FALSE);
+#endif
+        break;
     
     default:
         AGB_ASSERT(FALSE);

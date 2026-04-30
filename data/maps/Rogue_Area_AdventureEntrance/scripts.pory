@@ -827,6 +827,34 @@ script Rogue_Area_AdventureEntrance_PokabbieExitMovement
     }
 }
 
+script Rogue_Adventure_GiveRandomGimickItem
+{
+    poryswitch(ROGUE_VERSION)
+    {
+        ROGUE_VERSION_EXPANSION
+        {
+            setvar(VAR_RESULT, random(4))
+            # Take every item out first so that the player doesn't get duplicates of the gimick items and only has one for the run.
+            removeitem(ITEM_DYNAMAX_BAND)
+            removeitem(ITEM_TERA_ORB)
+            removeitem(ITEM_MEGA_RING)
+            removeitem(ITEM_Z_POWER_RING)
+            
+            switch(var(VAR_RESULT))
+            {
+                case 0:
+                    giveitem(ITEM_DYNAMAX_BAND)
+                case 1:
+                    giveitem(ITEM_TERA_ORB)
+                case 2:
+                    giveitem(ITEM_Z_POWER_RING)
+                case 3:
+                    giveitem(ITEM_MEGA_RING)
+            }
+        }
+    }
+}
+
 movement Rogue_Adventure_PokabbieEnter_East
 {
     walk_fast_left * 9
