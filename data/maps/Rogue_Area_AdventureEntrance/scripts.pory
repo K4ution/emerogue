@@ -391,6 +391,7 @@ script Rogue_StartAdventureInternal
         // Invalid team size
         return
     }
+    call(Rogue_Adventure_GiveRandomGimickItem)
 
     call(Common_EventScript_SaveGame)
     if(var(VAR_RESULT) == YES)
